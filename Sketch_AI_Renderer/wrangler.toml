@@ -1,0 +1,20 @@
+name = "gentle-bar-a502"
+main = "cloudflare/worker.js"
+compatibility_date = "2026-05-13"
+
+[[kv_namespaces]]
+binding = "KEY_DB"
+id = "78696052f128419ab2ea29fef45a3ad5"
+
+[[durable_objects.bindings]]
+name = "CARD_LOCKS"
+class_name = "CardCreditLock"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CardCreditLock"]
+
+[vars]
+UPSTREAM_URL = "https://ai.comfly.chat/v1/images/generations"
+UPSTREAM_MODEL = "gpt-image-2"
+UPSTREAM_AUTH_SCHEME = "Bearer"
